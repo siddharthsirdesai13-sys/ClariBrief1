@@ -2,70 +2,57 @@
 
 **Turn unclear client requests into clear, actionable project briefs.**
 
-ClariBrief helps freelancers, agencies, and project teams review a client request before starting work. Paste a project request to identify what is confirmed, what is unclear, and what information is missing.
+ClariBrief helps freelancers, agencies, designers, developers and student teams review a client's project request before work begins.
 
-**Live website:** https://claribrief.ai.studio
+## What it does
 
-## Overview
+- Separates details into **confirmed**, **unclear** and **missing**.
+- Highlights vague wording and preserves the client's original wording.
+- Creates an editable project brief using confirmed details.
+- Builds a deliverables checklist.
+- Suggests prioritised follow-up questions.
+- Lets users copy the brief and questions for follow-up.
 
-Client requests can contain incomplete requirements, ambiguous wording, and missing details. ClariBrief organizes the request into a structured review so that the next steps are easier to understand and discuss with the client.
+## How to run
 
-## Features
+ClariBrief is a static browser-based website. No package installation or build step is required.
 
-- **Confirmed details** — highlights information clearly stated in the client's request.
-- **Unclear details** — identifies statements that may need clarification.
-- **Missing information** — points out important details that have not been provided.
-- **Client wording** — quotes the client's own words to keep the review grounded in the original request.
-- **Editable project brief** — creates a structured brief that can be reviewed and edited.
-- **Deliverables checklist** — organizes expected outputs into a practical checklist.
-- **Prioritised questions** — drafts follow-up questions to help resolve the most important gaps first.
+1. Download or clone this repository.
+2. Open `index.html` in a modern web browser.
+3. Paste a client request and select **Analyze request**.
 
-## How it works
+You can also publish the repository with GitHub Pages by selecting the `main` branch and the root folder in the repository's Pages settings.
 
-1. Open ClariBrief.
-2. Paste a client's project request.
-3. Review the confirmed, unclear, and missing information.
-4. Edit the generated project brief and deliverables checklist.
-5. Use the prioritised questions to follow up with the client.
+## Project structure
 
-## Who can use it?
+```
+ClariBrief1/
+├── index.html
+├── README.md
+├── .gitignore
+└── src/
+    ├── analyzer.js
+    ├── app.js
+    └── styles.css
+```
 
-- Freelancers reviewing new project enquiries.
-- Agencies clarifying client requirements.
-- Designers and developers preparing project scopes.
-- Student teams organising project requirements.
-- Project coordinators checking whether a request is ready to begin.
+## Technology
 
-## Technology and processing
+- HTML5 — page structure
+- CSS3 — responsive layout and styling
+- Vanilla JavaScript — request analysis and interface interactions
 
-The current project description states that ClariBrief runs in the browser using fixed, rule-based logic. It does not use AI models or external services.
+The current implementation performs its analysis locally in the browser using fixed JavaScript rules. It does not call an AI model or an external backend service. Google Fonts is linked for the Inter typeface; the system font stack remains available as a fallback.
 
-This README describes the product based on the available project information. It does not make additional claims about the specific frontend framework, hosting setup, data storage, or security implementation.
+## Privacy and limitations
 
-## Privacy and responsible use
+The current app processes the pasted request in the browser. It does not submit the request to a ClariBrief server. Its rule-based analysis can miss context or misclassify wording, so users should review the generated brief and confirm important requirements with the client.
 
-- Review the generated analysis before relying on it.
-- Confirm important requirements directly with the client.
-- Do not treat an automated checklist as a substitute for an agreed project scope.
-- Avoid entering confidential or sensitive information unless you have checked the website's applicable privacy practices.
+## Live project
 
-## Project links
+- Website: https://claribrief.ai.studio
+- Repository: https://github.com/siddharthsirdesai13-sys/ClariBrief1
 
-- **Website:** https://claribrief.ai.studio
-- **GitHub repository:** https://github.com/siddharthsirdesai13-sys/ClariBrief1
+## Project goal
 
-## Project summary
-
-| Item | Details |
-|---|---|
-| Project | ClariBrief |
-| Purpose | Client request analysis and project brief preparation |
-| Input | Pasted client project request |
-| Output | Requirements review, editable brief, deliverables checklist, prioritised questions |
-| Processing | Browser-based, fixed rules |
-| AI dependency | None, according to the current project description |
-| External services | None, according to the current project description |
-
----
-
-**ClariBrief — Clear requirements. Better conversations. Better project starts.**
+Help people clarify scope, deliverables, responsibilities, timelines and budget before starting a project—reducing misunderstandings between clients and service providers.
