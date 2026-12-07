@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClariBrief — turn a client request into a clear brief</title>
+<meta name="description" content="Paste a client's project request. See what is confirmed, unclear or missing, then get an editable brief and the questions to send back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the tool</a>
+
+<section class="hero" id="top">
+  <div class="hero-photo" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Client brief review</p>
+    <h1>Turn one pasted project request into <span class="grad-text">a clear, editable brief.</span></h1>
+    <p class="lede">ClariBrief separates what is confirmed from what is unclear or missing, quotes the client's own words, and drafts a brief and questions. It never presents an assumption as a fact.</p>
+    <div class="hero-cta">
+      <a class="btn grad" href="#tool">Analyze a request</a>
+      <a class="btn ghost" href="#how">See how it works</a>
+    </div>
+  </div>
+</section>
+
+<main class="tool" id="tool">
+  <div class="wrap stack">
+
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h">Paste a project request</h2>
+      <label class="sr" for="request">Project request</label>
+      <textarea id="request" rows="6" placeholder="e.g. Build a modern website quickly for my bakery. Something nice and modern. Need it ASAP."></textarea>
+      <p class="muted small">The original wording is preserved and quoted in the review.</p>
+      <button id="analyze" class="btn grad wide" type="button"><span aria-hidden="true">✦</span> Analyze request</button>
+      <div class="examples" role="group" aria-label="Load an example">
+        <span class="muted small">Try:</span>
+        <button class="pill-btn" type="button" data-ex="0">Example 1</button>
+        <button class="pill-btn" type="button" data-ex="1">Example 2</button>
+        <button class="pill-btn" type="button" data-ex="2">Example 3</button>
+      </div>
+      <p id="hint" class="hint" role="alert" hidden></p>
+    </section>
+
+    <section id="empty" class="card empty" aria-live="polite">
+      <span class="empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
+      <h3>Your review will appear here</h3>
+      <p class="muted">Paste a request above (or load an example) and hit “Analyze request”.</p>
+    </section>
+
+    <div id="results" hidden>
+      <section class="card" aria-labelledby="orig-h">
+        <div class="card-head">
+          <h2 id="orig-h">Original request</h2>
+          <span id="vague-count" class="badge warn"></span>
+        </div>
+        <div id="original" class="original"></div>
+        <div id="vague-chips" class="chips"></div>
+      </section>
+
+      <section class="card" aria-labelledby="rev-h">
+        <div class="card-head">
+          <h2 id="rev-h">Review — confirmed, unclear &amp; missing</h2>
+          <span id="point-count" class="badge"></span>
+        </div>
+        <p id="summary" class="summary" role="status"></p>
+        <ul id="points" class="points"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="brief-h">
+        <div class="card-head">
+          <h2 id="brief-h">Draft brief</h2>
+          <span class="badge">editable</span>
+        </div>
+        <div id="brief-fields"></div>
+      </section>
+
+      <section class="card" aria-labelledby="check-h">
+        <div class="card-head">
+          <h2 id="check-h">Deliverables checklist</h2>
+          <span id="check-count" class="badge"></span>
+        </div>
+        <ul id="checklist" class="checklist"></ul>
+        <button id="add-item" class="btn soft" type="button">+ Add a deliverable</button>
+      </section>
+
+      <section class="card" aria-labelledby="q-h">
+        <div class="card-head">
+          <h2 id="q-h">Questions for the client</h2>
+          <button id="copy-q" class="btn soft sm" type="button">Copy questions</button>
+        </div>
+        <ol id="questions" class="questions"></ol>
+        <div class="label-row">
+          <label class="label" for="q-text">Message to the client</label>
+          <button id="copy-msg" class="icon-btn" type="button" aria-label="Copy message to the client" title="Copy message">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          </button>
+        </div>
+        <textarea id="q-text" rows="6"></textarea>
+      </section>
+    </div>
+  </div>
+</main>
+
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How it fits the workflow</p>
+      <h2 id="how-h">Three steps from a messy request to a brief you can send</h2>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3>Paste the client's words</h3>
+        <p>Copy the request exactly as it arrived. The original wording is kept and quoted in the review.</p>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3>Check what is confirmed</h3>
+        <p>Each point is labelled Confirmed, Unclear or Missing, with the exact phrase it came from.</p>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3>Send the questions back</h3>
+        <p>Use the prioritised questions and the draft brief to close the gaps before work starts.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap narrow">
+    <div class="sec-head center">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-h">Frequently asked questions</h2>
+    </div>
+    <details class="qa">
+      <summary>What does ClariBrief check?</summary>
+      <p>It looks for deliverables, features, constraints, dates, budget and who is responsible. It labels each point Confirmed, Unclear or Missing, and flags vague words such as “quickly” or “nice”.</p>
+    </details>
+    <details class="qa">
+      <summary>Does it use AI, or send my text anywhere?</summary>
+      <p>No. ClariBrief uses fixed rules written in plain JavaScript and runs in your browser. Nothing is stored or uploaded, and the analysis makes no calls to outside services.</p>
+    </details>
+    <details class="qa">
+      <summary>Can I change the brief?</summary>
+      <p>Yes. Every field and checklist item is editable. A field without confirmed details says “To be confirmed” instead of guessing.</p>
+    </details>
+    <details class="qa">
+      <summary>Is this legal or contract advice?</summary>
+      <p>No. It reads the words in the request and points out gaps. Rule-based checks can miss unusual wording, so read the original request too.</p>
+    </details>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="#top" aria-label="ClariBrief home">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9.5 14.5l2 2 3.5-4"/></svg></span>
+        <span>ClariBrief</span>
+      </a>
+      <p>Turn one pasted project request into a clear, editable brief, separating what is confirmed from what still needs the client's answer.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <a href="#tool">Review tool</a>
+      <a href="#tool">Brief and checklist</a>
+      <a href="#tool">Client questions</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div>
+      <h4>Privacy</h4>
+      <p>Runs in your browser</p>
+      <p>Nothing is stored or uploaded</p>
+      <p>No account required</p>
+    </div>
+  </div>
+  <div class="wrap copy">© 2026 ClariBrief · Rule-based analysis can miss unusual wording. Read the original request too.</div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="src/analyzer.js" defer></script>
+<script src="src/app.js" defer></script>
+</body>
+</html>
