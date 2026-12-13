@@ -2,33 +2,52 @@
 
 **Turn unclear client requests into clear, actionable project briefs.**
 
-ClariBrief helps freelancers, agencies, designers, developers and student teams review a client's project request before work begins.
+<https://claribrief.ai.studio>
 
-## What it does
+ClariBrief is a project-briefing tool intended to help users clarify a client request before work begins. The live application is published at the link above.
 
-- Separates details into **confirmed**, **unclear** and **missing**.
-- Highlights vague wording and preserves the client's original wording.
-- Creates an editable project brief using confirmed details.
+> **Repository note:** The source files currently stored in this repository are a browser-based HTML, CSS and JavaScript implementation. The live deployment could contain newer functionality or a different technology stack; those details have not been independently verified from the deployment. This README describes the checked-in source accurately and links to the live application.
+
+## Live application
+
+- **Website:** https://claribrief.ai.studio
+- **GitHub repository:** https://github.com/siddharthsirdesai13-sys/ClariBrief1
+
+## Features in the checked-in source
+
+- Reviews a pasted client project request.
+- Classifies details as **confirmed**, **unclear** or **missing**.
+- Highlights vague wording and retains the original wording for context.
+- Creates an editable project brief.
 - Builds a deliverables checklist.
 - Suggests prioritised follow-up questions.
-- Lets users copy the brief and questions for follow-up.
 
-## How to run
+The analysis in the checked-in source uses fixed JavaScript rules in the browser. Do not assume that this describes every capability of the current live deployment.
 
-ClariBrief is a static browser-based website. No package installation or build step is required.
+## Technology in this repository
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern web browser.
-3. Paste a client request and select **Analyze request**.
+- **HTML5** — page structure
+- **CSS3** — styling and responsive layout
+- **Vanilla JavaScript** — request analysis and interface interactions
 
-You can also publish the repository with GitHub Pages by selecting the `main` branch and the root folder in the repository's Pages settings.
+The checked-in implementation has no package installation or build step.
 
-## Project structure
+## Run the checked-in version locally
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/siddharthsirdesai13-sys/ClariBrief1.git
+   ```
+2. Open the project folder.
+3. Open `index.html` in a modern web browser.
+
+## Repository structure
 
 ```
 ClariBrief1/
 ├── index.html
 ├── README.md
+├── CHANGELOG.md
 ├── .gitignore
 └── src/
     ├── analyzer.js
@@ -36,23 +55,16 @@ ClariBrief1/
     └── styles.css
 ```
 
-## Technology
-
-- HTML5 — page structure
-- CSS3 — responsive layout and styling
-- Vanilla JavaScript — request analysis and interface interactions
-
-The current implementation performs its analysis locally in the browser using fixed JavaScript rules. It does not call an AI model or an external backend service. Google Fonts is linked for the Inter typeface; the system font stack remains available as a fallback.
-
 ## Privacy and limitations
 
-The current app processes the pasted request in the browser. It does not submit the request to a ClariBrief server. Its rule-based analysis can miss context or misclassify wording, so users should review the generated brief and confirm important requirements with the client.
+The checked-in browser implementation performs its request analysis locally and does not send the pasted request to a ClariBrief backend. Rule-based results may miss context or classify wording incorrectly, so review the generated brief and confirm important requirements with the client.
 
-## Live project
+The live deployment's current backend, AI integrations, environment variables, and exact feature set have not been verified from the supplied documentation. No API keys or secrets should be committed to this repository.
 
-- Website: https://claribrief.ai.studio
-- Repository: https://github.com/siddharthsirdesai13-sys/ClariBrief1
+## Contributing
 
-## Project goal
+For proposed changes, open an issue or submit a pull request with a clear description of the change.
 
-Help people clarify scope, deliverables, responsibilities, timelines and budget before starting a project—reducing misunderstandings between clients and service providers.
+## License
+
+No license has been added yet. Until a license is selected by the project owner, the repository should not be treated as having an open-source reuse license.
