@@ -68,3 +68,4 @@ For proposed changes, open an issue or submit a pull request with a clear descri
 ## License
 
 No license has been added yet. Until a license is selected by the project owner, the repository should not be treated as having an open-source reuse license.
+Topics: client-brief, requirements-analysis, productivity, project-management, web-app, claribrief
